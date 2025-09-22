@@ -1,0 +1,352 @@
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.5);
+}
+
+.inner {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    padding: 40px;
+    backdrop-filter: blur(6px);
+}
+
+:root {
+    --bg: #121212;
+    --card: #1a1a1a;
+    --muted: #bbb;
+    --accent: #ff6600;
+    --header-grad: linear-gradient(90deg, #ff0000, #ff6600);
+    --text: #ddd;
+    --nav: #222;
+    --glass: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="light"] {
+    --bg: #f6f6f8;
+    --card: #fff;
+    --muted: #555;
+    --accent: #ff6600;
+    --header-grad: linear-gradient(90deg, #ff7a7a, #ffb27a);
+    --text: #111;
+    --nav: #ffffff;
+    --glass: rgba(0, 0, 0, 0.03);
+}
+
+
+/* Reset */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    font-family: Inter, Roboto, system-ui, "Segoe UI", Arial;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.45;
+    overflow-x: hidden;
+    transition: background .25s, color .25s;
+}
+
+
+/* Header */
+
+header {
+    background: var(--header-grad);
+    color: var(--text);
+    padding: 48px 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, .18);
+}
+
+header h1 {
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    letter-spacing: 1px;
+    text-transform: uppercase
+}
+
+header p {
+    margin-top: 12px;
+    opacity: .95;
+    font-weight: 600
+}
+
+
+/* Nav (responsive with hamburger) */
+
+.navwrap {
+    background: var(--nav);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover
+}
+
+.brand span {
+    font-weight: 700;
+    color: var(--text)
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.nav-links a:hover {
+    background: var(--glass)
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.hamburger {
+    display: none;
+    width: 42px;
+    height: 38px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .06);
+    color: var(--text);
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Hero */
+
+.hero {
+    background: url('https://via.placeholder.com/1600x800?text=Hacker+Academy') center/cover no-repeat;
+    height: 60vh;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 18px;
+    position: relative;
+    color: #fff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, .55);
+}
+
+.hero .inner {
+    max-width: 1000px
+}
+
+.hero h2 {
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    margin-bottom: 10px
+}
+
+.hero p {
+    font-size: clamp(.95rem, 1.2vw, 1.2rem);
+    opacity: .95
+}
+
+
+/* Content */
+
+.content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 18px
+}
+
+.content h2 {
+    color: var(--accent);
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 26px;
+    text-transform: uppercase
+}
+
+.grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+    text-align: center;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.card img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: transform .3s
+}
+
+.card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    color: var(--text)
+}
+
+.card p {
+    color: var(--muted);
+    font-size: .95rem
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .45)
+}
+
+.card:hover img {
+    transform: scale(1.05)
+}
+
+
+/* Footer */
+
+footer {
+    background: var(--nav);
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 36px;
+    border-top: 1px solid rgba(255, 255, 255, .03)
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none
+}
+
+
+/* Utilities */
+
+.btn {
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* Back to top */
+
+#backTop {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: var(--accent);
+    color: #111;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    display: none;
+    z-index: 60;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3)
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width:800px) {
+    .nav-links {
+        position: fixed;
+        inset: 64px 0 auto 0;
+        background: var(--nav);
+        flex-direction: column;
+        padding: 18px;
+        gap: 8px;
+        transform: translateY(-120%);
+        transition: transform .28s;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .4)
+    }
+    .nav-links.show {
+        transform: translateY(0)
+    }
+    .hamburger {
+        display: flex
+    }
+    .controls .theme-toggle {
+        display: none
+    }
+}
+
+@media (max-width:480px) {
+    header {
+        padding: 28px 12px
+    }
+    .hero {
+        height: 48vh
+    }
+}
+
+.card,
+.content h2 {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all .6s ease;
+}
+
+.card.visible,
+.content h2.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
